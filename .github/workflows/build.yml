@@ -1,0 +1,31 @@
+name: Generate Website
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate website
+        run: python3 build.py
+
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bbsr-packers-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
