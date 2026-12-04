@@ -12,6 +12,10 @@ jobs:
 
     steps:
       - name: Checkout repository
+        - name: Generate website
+          env:
+            EMPIRE_WHATSAPP: "919876543210"
+          run: python3 build.py
         uses: actions/checkout@v4
 
       - name: Setup Python
