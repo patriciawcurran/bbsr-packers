@@ -1,13 +1,10 @@
-name: Generate Website
+name: One-Time Netlify Deployment
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,10 +21,8 @@ jobs:
           EMPIRE_WHATSAPP: "919876543210"
         run: python3 build.py
 
-      - name: Upload website artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: bbsr-packers-dist
-          path: dist/
-          if-no-files-found: error
-          retention-days: 7
+      - name: Deploy directly to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --dir=dist --prod --auth="$NETLIFY_AUTH_TOKEN" --site="$NETLIFY_SITE_ID"
